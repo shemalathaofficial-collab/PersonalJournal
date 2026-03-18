@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Diary — A Sacred Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:          #e8e0d4;
+  --page-l:      #fdf8f0;
+  --page-r:      #fefcf7;
+  --gold:        #c8952a;
+  --gold-lt:     #e8c878;
+  --cover-dk:    #3a1e08;
+  --cover-mid:   #5c2e10;
+  --cover-lt:    #7a3d18;
+
+  --ink-date:    #6b2400;
+  --ink-title:   #3d0e0e;
+  --ink-body:    #1a2818;
+  --ink-quote:   #2d1a5c;
+  --ink-label:   #7a3010;
+  --ink-mood:    #1a4a2a;
+  --ink-grat:    #102040;
+  --ink-meta:    #5a2800;
+  --ink-ghost:   #a08878;
+  --ink-nav:     #2a1810;
+  --ink-archive: #0e2e1e;
+  --ink-card:    #2a0a40;
+
+  --rose:        #c05050;
+  --sage:        #3a6040;
+  --sage-lt:     rgba(58,96,64,0.12);
+  --sepia:       #c0905a;
+  --sepia-lt:    #ecdcc8;
+  --line-col:    rgba(120,80,40,0.13);
+  --margin-line: rgba(180,80,80,0.28);
+
+  --font-body:   20px;
+  --font-title:  34px;
+  --lh-body:     38px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 70% 50% at 10% 15%, rgba(200,149,42,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 70% at 90% 85%, rgba(58,96,64,0.07) 0%, transparent 70%);
+  min-height: 100vh;
+  font-family: 'EB Garamond', Georgia, serif;
+  color: var(--ink-body);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 12px 140px;
+}
+
+/* ── PARTICLES ── */
+#particles { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.p-dot { position:absolute; border-radius:50%; animation:floatUp linear infinite; opacity:0; }
+@keyframes floatUp {
+  0%   { transform:translateY(0) translateX(0); opacity:0; }
+  12%  { opacity:0.9; }
+  88%  { opacity:0.3; }
+  100% { transform:translateY(-105vh) translateX(40px); opacity:0; }
+}
+
+/* ═══════════════ COVER ═══════════════ */
+#cover {
+  width:min(560px,94vw); margin:70px auto 0;
+  position:relative; z-index:20;
+  animation:coverRise 1.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes coverRise {
+  from { opacity:0; transform:translateY(60px) scale(0.93) rotate(-1deg); }
+  to   { opacity:1; transform:translateY(0) scale(1) rotate(0deg); }
+}
+.cover-wrap {
+  position:relative;
+  filter:drop-shadow(-14px 8px 0 #200e02) drop-shadow(0 28px 70px rgba(0,0,0,0.48));
+  cursor:pointer;
+  transition:filter 0.4s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.cover-wrap:hover {
+  transform:translateY(-10px) rotate(0.7deg);
+  filter:drop-shadow(-16px 14px 0 #150800) drop-shadow(0 40px 90px rgba(0,0,0,0.58));
+}
+.cover-book {
+  background:linear-gradient(165deg,var(--cover-lt) 0%,var(--cover-mid) 45%,var(--cover-dk) 100%);
+  border-radius:4px 24px 24px 4px;
+  overflow:hidden; position:relative;
+}
+.cover-book::before {
+  content:''; position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(0deg,transparent 0,transparent 4px,rgba(255,255,255,0.016) 4px,rgba(255,255,255,0.016) 5px),
+    repeating-linear-gradient(90deg,transparent 0,transparent 24px,rgba(0,0,0,0.022) 24px,rgba(0,0,0,0.022) 25px);
+  pointer-events:none;
+}
+.cover-spine { position:absolute; left:0; top:0; bottom:0; width:34px;
+  background:linear-gradient(90deg,#100602,#3a1e08,#1c0a02);
+  box-shadow:inset -5px 0 14px rgba(0,0,0,0.35); }
+.cover-inner { padding:68px 60px 68px 78px; position:relative; z-index:1; }
+.cover-corner { position:absolute; font-size:24px; color:var(--gold); opacity:0.48; line-height:1; }
+.cc-tl{top:16px;left:42px;} .cc-tr{top:16px;right:16px;transform:scaleX(-1);}
+.cc-bl{bottom:16px;left:42px;transform:scaleY(-1);} .cc-br{bottom:16px;right:16px;transform:scale(-1,-1);}
+.cover-band {
+  border-top:1px solid rgba(200,149,42,0.35); border-bottom:1px solid rgba(200,149,42,0.35);
+  padding:10px 0; margin-bottom:38px; text-align:center;
+  font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:700;
+  letter-spacing:7px; text-transform:uppercase; color:rgba(232,200,104,0.72);
+}
+.cover-title {
+  font-family:'Pinyon Script',cursive; font-size:96px; line-height:1;
+  color:#f8ece8; text-align:center;
+  text-shadow:0 3px 36px rgba(0,0,0,0.65),0 0 70px rgba(200,149,42,0.35);
+  margin-bottom:8px; letter-spacing:3px;
+}
+.cover-divider { display:flex; align-items:center; gap:16px; margin:24px 0; }
+.cdl { flex:1; height:1px; background:linear-gradient(to right,transparent,rgba(200,149,42,0.45),transparent); }
+.cdg { color:var(--gold); font-size:13px; opacity:0.72; }
+.cover-quote {
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500;
+  font-size:17px; line-height:1.8; color:rgba(242,222,182,0.72);
+  text-align:center; margin-bottom:44px;
+}
+.cover-open { display:flex; justify-content:center; }
+.cover-btn {
+  background:transparent; border:1px solid rgba(200,149,42,0.52);
+  color:rgba(242,222,175,0.9); font-family:'Cormorant Garamond',serif;
+  font-size:17px; font-weight:700; font-style:italic; letter-spacing:4px;
+  padding:15px 44px; cursor:pointer; border-radius:2px; transition:all 0.35s ease;
+}
+.cover-btn:hover {
+  background:rgba(200,149,42,0.15); border-color:rgba(200,149,42,0.85);
+  color:#fff8e2; letter-spacing:5.5px; box-shadow:0 0 28px rgba(200,149,42,0.22);
+}
+.cover-footer {
+  margin-top:42px; text-align:center; font-family:'Cormorant Garamond',serif;
+  font-size:12px; letter-spacing:6px; color:rgba(200,149,42,0.26);
+}
+
+/* ═══════════════ DIARY WRAPPER ═══════════════ */
+#diary {
+  display:none;
+  width:min(1060px,99vw); margin:44px auto 0;
+  position:relative; z-index:20;
+  animation:diaryOpen 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes diaryOpen {
+  from { opacity:0; transform:perspective(1400px) rotateX(10deg) translateY(44px) scale(0.97); }
+  to   { opacity:1; transform:perspective(1400px) rotateX(0) translateY(0) scale(1); }
+}
+
+/* ── TOP NAV ── */
+.diary-nav {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:16px; padding:0 6px;
+}
+.nav-left { display:flex; align-items:center; gap:18px; }
+.nav-close {
+  background:none; border:none; font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-weight:700; font-size:16px;
+  color:var(--ink-nav); cursor:pointer; letter-spacing:1px; transition:color 0.2s;
+}
+.nav-close:hover { color:var(--rose); }
+.nav-tagline {
+  font-family:'EB Garamond',serif; font-style:italic; font-size:15px;
+  color:var(--ink-ghost); letter-spacing:1px;
+}
+.nav-pills {
+  display:flex; gap:3px; background:rgba(100,60,20,0.09);
+  border-radius:40px; padding:5px;
+}
+.nav-pill {
+  background:none; border:none; font-family:'Cormorant Garamond',serif;
+  font-size:15px; font-weight:700; letter-spacing:1px;
+  color:var(--ink-ghost); cursor:pointer; padding:8px 22px;
+  border-radius:40px; transition:all 0.25s ease;
+}
+.nav-pill.active { background:#fff; color:var(--ink-nav); box-shadow:0 2px 12px rgba(0,0,0,0.1); }
+
+/* ── FEATURE STRIP ── */
+.feat-strip {
+  display:flex; gap:8px; margin-bottom:16px; padding:0 4px; flex-wrap:wrap;
+}
+.feat-btn {
+  display:flex; align-items:center; gap:7px;
+  background:rgba(255,255,255,0.58); border:1px solid rgba(160,120,60,0.22);
+  border-radius:30px; padding:8px 18px;
+  font-family:'Cormorant Garamond',serif; font-size:14px; font-weight:700;
+  color:var(--ink-meta); cursor:pointer; transition:all 0.25s ease;
+  backdrop-filter:blur(6px);
+}
+.feat-btn:hover {
+  background:rgba(255,255,255,0.9); border-color:var(--sepia);
+  transform:translateY(-2px); box-shadow:0 4px 16px rgba(0,0,0,0.09);
+}
+.feat-btn.active { background:var(--ink-title); color:#fdf8f0; border-color:var(--ink-title); }
+
+/* ── PANELS ── */
+.panel {
+  display:none; width:100%; background:#fff;
+  border-radius:4px 4px 18px 18px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(0,0,0,0.13); margin-bottom:16px;
+  animation:panelSlide 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes panelSlide {
+  from { opacity:0; transform:translateY(-14px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.panel.open { display:block; }
+.panel-inner { padding:40px 52px; }
+.panel-title {
+  font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; font-style:italic;
+  color:var(--ink-title); margin-bottom:28px;
+  border-bottom:1px solid var(--sepia-lt); padding-bottom:14px;
+}
+
+.theme-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:14px; }
+.theme-card {
+  border-radius:12px; padding:20px 14px; text-align:center;
+  cursor:pointer; border:2px solid transparent; transition:all 0.25s;
+  font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:700;
+}
+.theme-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.13); }
+.theme-card.sel { border-color:var(--ink-title) !important; }
+.theme-card .ti { font-size:32px; margin-bottom:10px; display:block; }
+
+.prompt-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+.prompt-card {
+  background:linear-gradient(135deg,rgba(200,149,42,0.05),rgba(200,149,42,0.01));
+  border:1px solid var(--sepia-lt); border-radius:12px;
+  padding:18px 20px; cursor:pointer; transition:all 0.25s ease;
+}
+.prompt-card:hover { border-color:var(--sepia); transform:translateY(-3px); box-shadow:0 5px 18px rgba(160,120,60,0.16); }
+.prompt-emoji { font-size:24px; margin-bottom:10px; }
+.prompt-text { font-family:'EB Garamond',serif; font-style:italic; font-size:17px; font-weight:500; color:var(--ink-body); line-height:1.55; }
+
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:18px; }
+.stat-card {
+  background:linear-gradient(135deg,var(--page-l),var(--page-r));
+  border:1px solid var(--sepia-lt); border-radius:14px; padding:24px 20px; text-align:center;
+}
+.stat-num { font-family:'Pinyon Script',cursive; font-size:56px; color:var(--ink-date); line-height:1; }
+.stat-label { font-family:'Cormorant Garamond',serif; font-size:13px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--ink-label); margin-top:8px; }
+
+/* ═══════════════ BOOK SPREAD ═══════════════ */
+.book-spread {
+  display:grid; grid-template-columns:1fr 1.2fr;
+  box-shadow:0 18px 90px rgba(0,0,0,0.22),0 4px 18px rgba(0,0,0,0.1);
+  border-radius:4px; overflow:hidden; position:relative;
+}
+.book-spread::after {
+  content:''; position:absolute; left:50%; top:0; bottom:0;
+  width:5px; transform:translateX(-50%);
+  background:linear-gradient(to right,rgba(0,0,0,0.18),rgba(0,0,0,0.06),rgba(0,0,0,0.18));
+  z-index:5; box-shadow:0 0 12px rgba(0,0,0,0.16);
+}
+
+.page { background:var(--page-l); position:relative; overflow:hidden; }
+.page::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(transparent 0px,transparent 37px,var(--line-col) 37px,var(--line-col) 38px);
+  background-position:0 0,0 84px;
+  pointer-events:none; z-index:0;
+}
+
+/* ── LEFT PAGE ── */
+.page-left {
+  padding:56px 38px 56px 50px; min-height:860px;
+  background:linear-gradient(168deg,#fdf8f0 0%,#faf4e8 100%);
+}
+
+.left-top {
+  position:relative; z-index:1;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  margin-bottom:32px; padding-bottom:24px;
+  border-bottom:2px solid var(--sepia-lt);
+}
+.left-day {
+  font-family:'Pinyon Script',cursive; font-size:58px; line-height:1;
+  color:var(--ink-date); filter:drop-shadow(0 1px 3px rgba(107,36,0,0.2));
+}
+.left-date-full {
+  font-family:'Cormorant Garamond',serif; font-size:14px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; color:var(--ink-label); margin-top:4px;
+}
+.left-time {
+  font-family:'Cormorant Garamond',serif; font-size:13px; font-style:italic;
+  color:var(--ink-ghost); margin-top:5px;
+}
+.wx-label {
+  font-family:'Cormorant Garamond',serif; font-size:12px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; color:var(--ink-label); margin-bottom:9px; text-align:right;
+}
+.wx-row { display:flex; gap:7px; justify-content:flex-end; flex-wrap:wrap; }
+.wx-pill {
+  background:none; border:1.5px solid var(--sepia-lt); border-radius:20px;
+  padding:6px 10px; font-size:18px; cursor:pointer; transition:all 0.2s;
+}
+.wx-pill:hover,.wx-pill.on {
+  background:var(--sepia-lt); border-color:var(--sepia);
+  transform:scale(1.2); box-shadow:0 2px 10px rgba(160,120,60,0.22);
+}
+
+.s-block { position:relative; z-index:1; margin-bottom:32px; }
+.s-label {
+  font-family:'Cormorant Garamond',serif; font-size:12px; font-weight:700;
+  letter-spacing:4px; text-transform:uppercase; color:var(--ink-label);
+  margin-bottom:14px; display:flex; align-items:center; gap:10px;
+}
+.s-label::after { content:''; flex:1; height:1px; background:linear-gradient(to right,var(--sepia-lt),transparent); }
+
+.quote-box {
+  background:linear-gradient(135deg,rgba(200,149,42,0.07),rgba(200,149,42,0.02));
+  border-left:3px solid var(--gold); border-radius:0 10px 10px 0; padding:16px 20px;
+}
+.quote-text {
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+  font-size:20px; line-height:1.72; color:var(--ink-quote);
+}
+.quote-by { font-family:'EB Garamond',serif; font-size:15px; font-weight:500; color:var(--ink-label); margin-top:9px; }
+
+.focus-input {
+  width:100%; background:rgba(200,149,42,0.07); border:none; border-radius:10px;
+  outline:none; font-family:'Pinyon Script',cursive; font-size:42px;
+  text-align:center; color:var(--ink-date); padding:10px 18px; caret-color:var(--gold);
+}
+.focus-input::placeholder { color:rgba(160,120,60,0.38); font-size:28px; }
+
+.mood-chips { display:flex; flex-wrap:wrap; gap:9px; }
+.mood-chip {
+  background:none; border:1.5px solid var(--sepia-lt); border-radius:30px;
+  padding:8px 17px; font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:700;
+  color:var(--ink-mood); cursor:pointer; transition:all 0.25s ease;
+  display:flex; align-items:center; gap:6px;
+}
+.mood-chip:hover { border-color:var(--sage); background:var(--sage-lt); }
+.mood-chip.on { background:var(--sage-lt); border-color:var(--sage); color:var(--sage); box-shadow:0 2px 12px rgba(58,96,64,0.2); }
+
+.grat-list { display:flex; flex-direction:column; gap:16px; }
+.grat-row { display:flex; align-items:flex-start; gap:14px; }
+.grat-num { font-family:'Pinyon Script',cursive; font-size:32px; color:var(--ink-grat); line-height:1.15; min-width:24px; }
+.grat-input {
+  flex:1; background:transparent; border:none; border-bottom:1.5px solid var(--sepia-lt);
+  outline:none; font-family:'EB Garamond',serif; font-weight:500; font-size:18px;
+  line-height:1.55; color:var(--ink-grat); padding:4px 0 6px;
+  transition:border-color 0.2s; caret-color:var(--ink-grat);
+}
+.grat-input:focus { border-bottom-color:var(--ink-grat); }
+.grat-input::placeholder { color:var(--ink-ghost); font-style:italic; font-weight:400; }
+
+.page-flora {
+  position:absolute; right:-28px; bottom:10px; font-size:260px; opacity:0.02;
+  pointer-events:none; line-height:1; z-index:0; transform:rotate(-14deg);
+}
+
+/* ── RIGHT PAGE ── */
+.page-right {
+  padding:56px 56px 56px 80px; min-height:860px;
+  background:var(--page-r);
+}
+.page-right::after {
+  content:''; position:absolute; left:62px; top:0; bottom:0; width:1px;
+  background:var(--margin-line); z-index:0;
+}
+
+.r-title {
+  width:100%; background:transparent; border:none; border-bottom:2.5px solid var(--sepia-lt);
+  outline:none; position:relative; z-index:1;
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700;
+  font-size:var(--font-title); line-height:1.22; color:var(--ink-title);
+  padding-bottom:14px; margin-bottom:8px; caret-color:var(--rose); transition:border-color 0.25s;
+}
+.r-title:focus { border-bottom-color:var(--rose); }
+.r-title::placeholder { color:var(--ink-ghost); font-weight:400; }
+
+.r-meta {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:26px; padding-bottom:18px;
+  border-bottom:1px solid var(--sepia-lt); position:relative; z-index:1;
+}
+.r-meta-mood { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:16px; color:var(--ink-meta); }
+.r-meta-right { display:flex; gap:24px; }
+.r-meta-words,.r-meta-time {
+  font-family:'Cormorant Garamond',serif; font-weight:700; font-size:13px;
+  letter-spacing:2px; color:var(--ink-label);
+}
+
+.r-body {
+  width:100%; background:transparent; border:none; outline:none; resize:none;
+  position:relative; z-index:1; font-family:'EB Garamond',serif;
+  font-weight:500; font-size:var(--font-body); line-height:var(--lh-body);
+  color:var(--ink-body); caret-color:var(--ink-title); letter-spacing:0.3px; min-height:450px;
+}
+.r-body::placeholder { color:var(--ink-ghost); font-style:italic; font-size:18px; font-weight:400; }
+
+.r-toolbar {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:26px; padding-top:20px; border-top:1px solid var(--sepia-lt);
+  position:relative; z-index:1; flex-wrap:wrap; gap:14px;
+}
+.toolbar-l { display:flex; gap:7px; flex-wrap:wrap; }
+.t-btn {
+  background:none; border:1.5px solid transparent; border-radius:8px;
+  width:38px; height:38px; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:17px; font-weight:700; color:var(--ink-body); transition:all 0.2s;
+}
+.t-btn:hover { background:var(--sepia-lt); border-color:var(--sepia); transform:translateY(-2px); }
+.t-btn.wide { width:auto; padding:0 15px; font-size:14px; font-family:'Cormorant Garamond',serif; font-weight:700; }
+
+.save-btn {
+  background:linear-gradient(135deg,var(--ink-title),#6b1a1a);
+  color:#fdf8f0; border:none; border-radius:4px;
+  padding:13px 36px; font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-weight:700; font-size:18px;
+  letter-spacing:2px; cursor:pointer; transition:all 0.3s ease;
+  box-shadow:0 4px 20px rgba(61,14,14,0.35); position:relative; overflow:hidden;
+}
+.save-btn::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to right,transparent,rgba(255,255,255,0.1),transparent);
+  transform:translateX(-100%); transition:transform 0.55s ease;
+}
+.save-btn:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(61,14,14,0.45); }
+.save-btn:hover::after { transform:translateX(100%); }
+.save-btn:active { transform:translateY(0); }
+
+/* ═══════════════ ARCHIVE ═══════════════ */
+#archiveView {
+  display:none; width:100%; animation:fadeUp 0.45s ease both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);} }
+.arch-top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:26px; }
+.arch-heading { font-family:'Pinyon Script',cursive; font-size:72px; line-height:1; color:var(--ink-archive); }
+.arch-count { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:16px; color:var(--ink-ghost); letter-spacing:1px; }
+
+.arch-search {
+  display:flex; align-items:center; gap:12px; margin-bottom:22px;
+  background:rgba(255,255,255,0.72); border:1px solid var(--sepia-lt);
+  border-radius:40px; padding:12px 24px; backdrop-filter:blur(8px);
+}
+.arch-search input {
+  flex:1; background:transparent; border:none; outline:none;
+  font-family:'EB Garamond',serif; font-size:18px; font-weight:500; color:var(--ink-body);
+}
+.arch-search input::placeholder { color:var(--ink-ghost); font-style:italic; }
+.s-icon { font-size:17px; color:var(--ink-ghost); }
+
+.cards-list { display:flex; flex-direction:column; gap:15px; }
+.e-card {
+  background:var(--page-r); border-radius:3px 18px 18px 3px;
+  padding:28px 36px 28px 48px;
+  box-shadow:-7px 0 0 var(--sepia-lt),0 3px 22px rgba(0,0,0,0.07);
+  cursor:pointer; transition:all 0.3s ease; position:relative; overflow:hidden;
+}
+.e-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:7px;
+  background:var(--sepia-lt); transition:background 0.3s,width 0.3s;
+}
+.e-card:hover { transform:translateX(8px); box-shadow:-7px 0 0 var(--ink-archive),0 7px 32px rgba(0,0,0,0.11); }
+.e-card:hover::before { background:var(--ink-archive); width:9px; }
+.e-card-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+.e-card-title { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:24px; color:var(--ink-card); }
+.e-card-date { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-label); }
+.e-card-preview { font-family:'EB Garamond',serif; font-weight:500; font-size:17px; color:var(--ink-body); line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.e-card-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.e-tag { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:13px; letter-spacing:1px; background:var(--sepia-lt); color:var(--ink-label); border-radius:20px; padding:4px 14px; }
+
+.empty-arch {
+  text-align:center; padding:100px 20px; background:var(--page-r);
+  border-radius:4px 20px 20px 4px; box-shadow:-7px 0 0 var(--sepia-lt);
+}
+.empty-icon { font-size:60px; margin-bottom:20px; }
+.empty-txt { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:22px; color:var(--ink-ghost); line-height:1.8; }
+
+/* ═══════════════ TOAST ═══════════════ */
+#toast {
+  position:fixed; bottom:44px; left:50%;
+  transform:translateX(-50%) translateY(26px);
+  background:linear-gradient(135deg,var(--ink-title),#6b1a1a);
+  color:#fdf8f0; font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-weight:700; font-size:17px;
+  padding:16px 40px; border-radius:60px;
+  opacity:0; pointer-events:none;
+  transition:all 0.5s cubic-bezier(0.16,1,0.3,1); z-index:999;
+  box-shadow:0 12px 48px rgba(61,14,14,0.38);
+}
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ═══════════════ THEMES ═══════════════ */
+body.theme-midnight {
+  --bg:#16102a; --page-l:#1c1632; --page-r:#1e183a;
+  --line-col:rgba(130,100,200,0.1); --margin-line:rgba(140,90,210,0.25);
+  --ink-body:#c4bce8; --ink-title:#e4d8ff; --ink-date:#b080ff;
+  --ink-label:#8860c0; --ink-quote:#c8a8ff; --ink-meta:#b090e8;
+  --ink-ghost:#584880; --sepia-lt:rgba(130,100,200,0.2); --sepia:rgba(170,130,240,0.5);
+  --ink-grat:#a8c0ff; --ink-mood:#90e0b0; --sage:#4a8a70; --sage-lt:rgba(74,138,112,0.15);
+}
+body.theme-forest {
+  --bg:#18241a; --page-l:#1e2e20; --page-r:#202e22;
+  --line-col:rgba(80,160,80,0.1); --margin-line:rgba(80,180,80,0.22);
+  --ink-body:#aad098; --ink-title:#ccf0b0; --ink-date:#88e060;
+  --ink-label:#50a030; --ink-quote:#a0e080; --ink-meta:#80c060;
+  --ink-ghost:#3a6028; --sepia-lt:rgba(80,160,60,0.22); --sepia:rgba(110,200,70,0.5);
+  --ink-grat:#90d8c0; --ink-mood:#80d080;
+}
+body.theme-ocean {
+  --bg:#dbeef8; --page-l:#eef7fd; --page-r:#f2faff;
+  --line-col:rgba(30,110,160,0.1); --margin-line:rgba(30,110,200,0.22);
+  --ink-body:#12304a; --ink-title:#081e34; --ink-date:#084870;
+  --ink-label:#1050a0; --ink-quote:#183860; --ink-meta:#104a70;
+  --ink-ghost:#78a8c4; --sepia-lt:#b8d8ec; --sepia:#4888b0;
+  --ink-grat:#083060; --ink-mood:#106080;
+}
+body.theme-rose {
+  --bg:#f5e4e8; --page-l:#fdf2f4; --page-r:#fef5f7;
+  --line-col:rgba(180,70,90,0.1); --margin-line:rgba(200,70,90,0.22);
+  --ink-body:#380818; --ink-title:#500616; --ink-date:#780620;
+  --ink-label:#980828; --ink-quote:#581028; --ink-meta:#880828;
+  --ink-ghost:#c07888; --sepia-lt:#eec0cc; --sepia:#c06878;
+  --ink-grat:#400030; --ink-mood:#600040; --sage:#903060; --sage-lt:rgba(144,48,96,0.12);
+}
+
+@media(max-width:720px){
+  .book-spread{grid-template-columns:1fr;}
+  .book-spread::after{display:none;}
+  .page-left{min-height:auto;padding:36px 26px;}
+  .page-right{padding:36px 26px 36px 56px;}
+  .page-right::after{left:40px;}
+  .prompt-grid{grid-template-columns:1fr;}
+  .panel-inner{padding:26px;}
+  :root{--font-body:18px;--font-title:28px;--lh-body:34px;}
+}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- ═══ COVER ═══ -->
+<div id="cover">
+  <div class="cover-wrap" onclick="openDiary()">
+    <div class="cover-book">
+      <div class="cover-spine"></div>
+      <div class="cover-inner">
+        <span class="cover-corner cc-tl">❧</span><span class="cover-corner cc-tr">❧</span>
+        <span class="cover-corner cc-bl">❧</span><span class="cover-corner cc-br">❧</span>
+        <div class="cover-band">Private &nbsp;·&nbsp; Sacred &nbsp;·&nbsp; Yours Alone</div>
+        <div class="cover-title">My Diary</div>
+        <div class="cover-divider"><div class="cdl"></div><div class="cdg">✦</div><div class="cdl"></div></div>
+        <div class="cover-quote" id="coverQuote"></div>
+        <div class="cover-open"><button class="cover-btn">Open &nbsp;·&nbsp; Begin Writing</button></div>
+        <div class="cover-footer" id="coverYear"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DIARY ═══ -->
+<div id="diary">
+
+  <div class="diary-nav">
+    <div class="nav-left">
+      <button class="nav-close" onclick="closeDiary()">← close</button>
+      <span class="nav-tagline" id="navTag"></span>
+    </div>
+    <div class="nav-pills">
+      <button class="nav-pill active" id="pToday" onclick="showView('write')">Today</button>
+      <button class="nav-pill" id="pArchive" onclick="showView('archive')">Archive</button>
+    </div>
+  </div>
+
+  <div class="feat-strip">
+    <button class="feat-btn" onclick="togglePanel('prompts')">✍️ Writing Prompts</button>
+    <button class="feat-btn" onclick="togglePanel('themes')">🎨 Themes</button>
+    <button class="feat-btn" onclick="togglePanel('stats')">📊 My Journey</button>
+    <button class="feat-btn" id="focusBtn" onclick="toggleFocus()">🧘 Focus Mode</button>
+    <button class="feat-btn" onclick="exportEntry()">💾 Export</button>
+    <button class="feat-btn" onclick="insertDivider()">— Section Break</button>
+  </div>
+
+  <!-- Prompts panel -->
+  <div class="panel" id="panel-prompts">
+    <div class="panel-inner">
+      <div class="panel-title">Writing Prompts ✍️</div>
+      <div class="prompt-grid" id="promptGrid"></div>
+    </div>
+  </div>
+
+  <!-- Themes panel -->
+  <div class="panel" id="panel-themes">
+    <div class="panel-inner">
+      <div class="panel-title">Choose Your Atmosphere 🎨</div>
+      <div class="theme-grid">
+        <div class="theme-card sel" onclick="setTheme(this,'')" style="background:linear-gradient(135deg,#fdf8f0,#f5e8d0);">
+          <span class="ti">📜</span>Parchment
+        </div>
+        <div class="theme-card" onclick="setTheme(this,'midnight')" style="background:linear-gradient(135deg,#1c1632,#2a2048);color:#c4bce8;">
+          <span class="ti">🌙</span>Midnight
+        </div>
+        <div class="theme-card" onclick="setTheme(this,'forest')" style="background:linear-gradient(135deg,#1e2e20,#243224);color:#aad098;">
+          <span class="ti">🌿</span>Forest
+        </div>
+        <div class="theme-card" onclick="setTheme(this,'ocean')" style="background:linear-gradient(135deg,#eef7fd,#d8eefa);">
+          <span class="ti">🌊</span>Ocean
+        </div>
+        <div class="theme-card" onclick="setTheme(this,'rose')" style="background:linear-gradient(135deg,#fdf2f4,#f8e6ea);">
+          <span class="ti">🌸</span>Rose
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats panel -->
+  <div class="panel" id="panel-stats">
+    <div class="panel-inner">
+      <div class="panel-title">Your Writing Journey 📊</div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Write view -->
+  <div id="writeView">
+    <div class="book-spread">
+
+      <!-- LEFT PAGE -->
+      <div class="page page-left" id="leftPage">
+        <span class="page-flora">🌿</span>
+
+        <div class="left-top">
+          <div>
+            <div class="left-day" id="dayName"></div>
+            <div class="left-date-full" id="fullDate"></div>
+            <div class="left-time" id="clockEl"></div>
+          </div>
+          <div>
+            <div class="wx-label">Sky today</div>
+            <div class="wx-row">
+              <button class="wx-pill" onclick="pickWx(this,'☀️')">☀️</button>
+              <button class="wx-pill" onclick="pickWx(this,'🌤')">🌤</button>
+              <button class="wx-pill" onclick="pickWx(this,'⛅')">⛅</button>
+              <button class="wx-pill" onclick="pickWx(this,'🌧')">🌧</button>
+              <button class="wx-pill" onclick="pickWx(this,'⛈')">⛈</button>
+              <button class="wx-pill" onclick="pickWx(this,'❄️')">❄️</button>
+              <button class="wx-pill" onclick="pickWx(this,'🌫')">🌫</button>
+              <button class="wx-pill" onclick="pickWx(this,'🌈')">🌈</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-block">
+          <div class="s-label">Today's muse</div>
+          <div class="quote-box">
+            <div class="quote-text" id="pageQuote"></div>
+            <div class="quote-by" id="pageQuoteBy"></div>
+          </div>
+        </div>
+
+        <div class="s-block">
+          <div class="s-label">One word for today</div>
+          <input class="focus-input" id="focusWord" placeholder="your word…" maxlength="24">
+        </div>
+
+        <div class="s-block">
+          <div class="s-label">How you feel</div>
+          <div class="mood-chips">
+            <button class="mood-chip" onclick="toggleMood(this,'🌸 Tender')">🌸 Tender</button>
+            <button class="mood-chip" onclick="toggleMood(this,'✨ Radiant')">✨ Radiant</button>
+            <button class="mood-chip" onclick="toggleMood(this,'🌧 Pensive')">🌧 Pensive</button>
+            <button class="mood-chip" onclick="toggleMood(this,'🌙 Serene')">🌙 Serene</button>
+            <button class="mood-chip" onclick="toggleMood(this,'🔥 Alive')">🔥 Alive</button>
+            <button class="mood-chip" onclick="toggleMood(this,'🍂 Wistful')">🍂 Wistful</button>
+            <button class="mood-chip" onclick="toggleMood(this,'☁️ Heavy')">☁️ Heavy</button>
+            <button class="mood-chip" onclick="toggleMood(this,'💫 Hopeful')">💫 Hopeful</button>
+            <button class="mood-chip" onclick="toggleMood(this,'🎯 Focused')">🎯 Focused</button>
+            <button class="mood-chip" onclick="toggleMood(this,'🫶 Grateful')">🫶 Grateful</button>
+          </div>
+        </div>
+
+        <div class="s-block">
+          <div class="s-label">Three good things</div>
+          <div class="grat-list">
+            <div class="grat-row"><div class="grat-num">i</div><input class="grat-input" id="g1" placeholder="something small and good…"></div>
+            <div class="grat-row"><div class="grat-num">ii</div><input class="grat-input" id="g2" placeholder="a moment that mattered…"></div>
+            <div class="grat-row"><div class="grat-num">iii</div><input class="grat-input" id="g3" placeholder="a person or a feeling…"></div>
+          </div>
+        </div>
+
+      </div><!-- /page-left -->
+
+      <!-- RIGHT PAGE -->
+      <div class="page page-right">
+        <input class="r-title" id="entryTitle" type="text" placeholder="Give this moment a name…" maxlength="90">
+
+        <div class="r-meta">
+          <div class="r-meta-mood" id="moodDisplay">— no mood selected yet</div>
+          <div class="r-meta-right">
+            <div class="r-meta-time" id="readTime">0 min read</div>
+            <div class="r-meta-words" id="wordCount">0 words</div>
+          </div>
+        </div>
+
+        <textarea class="r-body" id="entryBody"
+          placeholder="Dear diary,&#10;&#10;Today I want to remember…"
+          oninput="onType()"></textarea>
+
+        <div class="r-toolbar">
+          <div class="toolbar-l">
+            <button class="t-btn" title="Sprinkle" onclick="sprinkle()">✿</button>
+            <button class="t-btn" title="Asterism" onclick="ins('\n\n        ⁂\n\n')">⁂</button>
+            <button class="t-btn" title="Em dash" onclick="ins('\n\n— — —\n\n')">—</button>
+            <button class="t-btn" title="Heart" onclick="ins(' ♡ ')">♡</button>
+            <button class="t-btn" title="Star" onclick="ins(' ✦ ')">✦</button>
+            <button class="t-btn title wide" onclick="insertTimestamp()">🕐 Time</button>
+            <button class="t-btn wide" onclick="clearPage()">✕ Clear</button>
+          </div>
+          <button class="save-btn" onclick="saveEntry()">Save Entry ›</button>
+        </div>
+      </div>
+
+    </div><!-- /book-spread -->
+  </div><!-- /writeView -->
+
+  <!-- Archive view -->
+  <div id="archiveView">
+    <div class="arch-top">
+      <div class="arch-heading">Archive</div>
+      <div class="arch-count" id="archCount"></div>
+    </div>
+    <div class="arch-search">
+      <span class="s-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search your entries…" oninput="searchEntries(this.value)">
+    </div>
+    <div class="cards-list" id="cardsList"></div>
+  </div>
+
+</div><!-- /diary -->
+
+<div id="toast"></div>
+
+<script>
+// ── PARTICLES ──
+(()=>{
+  const c=document.getElementById('particles');
+  const cols=['rgba(200,149,42,0.7)','rgba(192,80,80,0.6)','rgba(58,96,64,0.6)','rgba(80,80,180,0.5)'];
+  for(let i=0;i<18;i++){
+    const d=document.createElement('div'); d.className='p-dot';
+    const sz=1+Math.random()*4;
+    d.style.cssText=`width:${sz}px;height:${sz}px;background:${cols[i%4]};left:${Math.random()*100}vw;bottom:${-20+Math.random()*-30}px;animation-duration:${22+Math.random()*30}s;animation-delay:${Math.random()*24}s;`;
+    c.appendChild(d);
+  }
+})();
+
+// ── DATE ──
+const NOW=new Date();
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+document.getElementById('dayName').textContent=DAYS[NOW.getDay()];
+document.getElementById('fullDate').textContent=`${MONTHS[NOW.getMonth()]} ${NOW.getDate()}, ${NOW.getFullYear()}`;
+document.getElementById('coverYear').textContent=`${NOW.getFullYear()}`;
+function tickClock(){
+  const t=new Date(); let h=t.getHours(),m=t.getMinutes(),ap=h>=12?'pm':'am';
+  h=h%12||12; m=String(m).padStart(2,'0');
+  document.getElementById('clockEl').textContent=`${h}:${m} ${ap}`;
+}
+tickClock(); setInterval(tickClock,30000);
+
+// ── TAGLINE ──
+const tags=['your quiet space to think','no one is watching — write freely','every word matters here','your story, your voice'];
+document.getElementById('navTag').textContent=tags[Math.floor(Math.random()*tags.length)];
+
+// ── QUOTES ──
+const QQ=[
+  {t:"Fill your paper with the breathings of your heart.",a:"William Wordsworth"},
+  {t:"There is no greater agony than bearing an untold story inside you.",a:"Maya Angelou"},
+  {t:"Paper is more patient than people.",a:"Anne Frank"},
+  {t:"In the journal I do not just express myself — I create myself.",a:"Susan Sontag"},
+  {t:"Write hard and clear about what hurts.",a:"Ernest Hemingway"},
+  {t:"The act of writing is the act of discovering what you believe.",a:"David Hare"},
+  {t:"One day I will find the right words, and they will be simple.",a:"Jack Kerouac"},
+  {t:"Start writing, no matter what. The water does not flow until the faucet is turned on.",a:"Louis L'Amour"},
+  {t:"A journal is a mirror — look into it often.",a:"Unknown"},
+  {t:"To write is to make meaning out of the chaos of living.",a:"Unknown"},
+];
+const qi=Math.floor(Math.random()*QQ.length), qi2=(qi+4)%QQ.length;
+document.getElementById('coverQuote').textContent=`"${QQ[qi].t}"`;
+document.getElementById('pageQuote').textContent=`"${QQ[qi2].t}"`;
+document.getElementById('pageQuoteBy').textContent=`— ${QQ[qi2].a}`;
+
+// ── PROMPTS ──
+const PROMPTS=[
+  {e:'🌅',t:'Describe this morning in five sensory details.'},
+  {e:'💭',t:'What thought keeps returning to you lately?'},
+  {e:'🙏',t:'Who are you grateful for today, and why?'},
+  {e:'🚪',t:'What door are you standing in front of right now in life?'},
+  {e:'💌',t:'Write a letter to your younger self.'},
+  {e:'🌙',t:'What is weighing on you as the day ends?'},
+  {e:'🌱',t:'What small thing is growing in your life right now?'},
+  {e:'🔮',t:'Where do you see yourself one year from today?'},
+  {e:'🎭',t:'What role are you playing that no longer fits?'},
+  {e:'🌊',t:'What emotion are you avoiding? Name it fully.'},
+  {e:'🏡',t:'Describe a place where you feel completely yourself.'},
+  {e:'⚡',t:'What energised you this week, and what drained you?'},
+];
+const pg=document.getElementById('promptGrid');
+PROMPTS.forEach(p=>{
+  const d=document.createElement('div'); d.className='prompt-card';
+  d.innerHTML=`<div class="prompt-emoji">${p.e}</div><div class="prompt-text">${p.t}</div>`;
+  d.onclick=()=>{
+    const ta=document.getElementById('entryBody');
+    ta.value+=(ta.value?'\n\n':'')+p.t+'\n\n';
+    ta.focus(); onType(); togglePanel('prompts'); toast('Prompt added ✦');
+  };
+  pg.appendChild(d);
+});
+
+// ── WEATHER ──
+let selWx=null;
+function pickWx(btn,wx){
+  document.querySelectorAll('.wx-pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on'); selWx=wx;
+}
+
+// ── MOOD ──
+let selMoods=[];
+function toggleMood(btn,mood){
+  btn.classList.toggle('on');
+  selMoods=btn.classList.contains('on')?[...selMoods,mood]:selMoods.filter(m=>m!==mood);
+  document.getElementById('moodDisplay').textContent=selMoods.length?selMoods.join(' · '):'— no mood selected yet';
+}
+
+// ── TYPING ──
+function onType(){
+  const txt=document.getElementById('entryBody').value.trim();
+  const w=txt?txt.split(/\s+/).length:0;
+  document.getElementById('wordCount').textContent=`${w} word${w!==1?'s':''}`;
+  document.getElementById('readTime').textContent=`${Math.max(1,Math.ceil(w/200))} min read`;
+}
+
+// ── INSERT ──
+const SPRINKLES=['✿','❀','✦','✧','❋','⁂','❧','☙','◈','⟡','⊹','♡','◇','✒','❦','☘'];
+function sprinkle(){ ins(' '+SPRINKLES[Math.floor(Math.random()*SPRINKLES.length)]+' '); }
+function ins(txt){
+  const ta=document.getElementById('entryBody');
+  const s=ta.selectionStart,e=ta.selectionEnd;
+  ta.value=ta.value.slice(0,s)+txt+ta.value.slice(e);
+  ta.selectionStart=ta.selectionEnd=s+txt.length;
+  ta.focus(); onType();
+}
+function insertTimestamp(){
+  const t=new Date();
+  ins(`[${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}] `);
+}
+function insertDivider(){ ins('\n\n— — — — — — — — — — — —\n\n'); }
+
+// ── CLEAR ──
+function clearPage(){
+  const ta=document.getElementById('entryBody'),tt=document.getElementById('entryTitle');
+  if(!ta.value&&!tt.value)return;
+  if(!confirm('Clear this page?'))return;
+  ta.value=''; tt.value='';
+  ['g1','g2','g3','focusWord'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('.mood-chip').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.wx-pill').forEach(b=>b.classList.remove('on'));
+  selMoods=[]; selWx=null;
+  document.getElementById('moodDisplay').textContent='— no mood selected yet';
+  onType();
+}
+
+// ── EXPORT ──
+function exportEntry(){
+  const title=document.getElementById('entryTitle').value||'Untitled';
+  const body=document.getElementById('entryBody').value;
+  if(!body){toast('Nothing to export yet ✿');return;}
+  const content=`${title}\n${document.getElementById('fullDate').textContent}\n${'─'.repeat(50)}\n\n${body}`;
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([content],{type:'text/plain'})),download:`diary-${Date.now()}.txt`});
+  a.click(); toast('Entry exported ✦');
+}
+
+// ── FOCUS MODE ──
+let focusOn=false;
+function toggleFocus(){
+  focusOn=!focusOn;
+  const btn=document.getElementById('focusBtn');
+  btn.classList.toggle('active',focusOn);
+  const lp=document.getElementById('leftPage');
+  const bs=document.querySelector('.book-spread');
+  lp.style.display=focusOn?'none':'';
+  bs.style.gridTemplateColumns=focusOn?'1fr':'1fr 1.2fr';
+  toast(focusOn?'Focus mode on — just you and the page 🧘':'Focus mode off');
+}
+
+// ── THEMES ──
+function setTheme(card,name){
+  document.body.className=name?'theme-'+name:'';
+  document.querySelectorAll('.theme-card').forEach(c=>c.classList.remove('sel'));
+  card.classList.add('sel');
+  toast('Atmosphere applied ✦');
+}
+
+// ── PANELS ──
+let openPanel=null;
+function togglePanel(id){
+  const el=document.getElementById('panel-'+id);
+  if(openPanel&&openPanel!==id) document.getElementById('panel-'+openPanel).classList.remove('open');
+  if(openPanel===id){ el.classList.remove('open'); openPanel=null; }
+  else { el.classList.add('open'); openPanel=id; if(id==='stats')renderStats(); }
+}
+
+// ── STATS ──
+function getEntries(){ return JSON.parse(localStorage.getItem('diaryV3')||'[]'); }
+function renderStats(){
+  const entries=getEntries();
+  const totalW=entries.reduce((a,e)=>a+(e.body?e.body.split(/\s+/).length:0),0);
+  const longest=entries.reduce((a,e)=>Math.max(a,e.body?e.body.split(/\s+/).length:0),0);
+  let streak=0;
+  if(entries.length){
+    streak=1; let prev=new Date(entries[0].ts);
+    for(let i=1;i<entries.length;i++){
+      const d=new Date(entries[i].ts);
+      if((prev-d)/(1000*60*60*24)<2){streak++;prev=d;}else break;
+    }
+  }
+  document.getElementById('statsGrid').innerHTML=[
+    {n:entries.length,l:'Entries Written'},
+    {n:totalW.toLocaleString(),l:'Total Words'},
+    {n:streak,l:'Day Streak'},
+    {n:longest.toLocaleString(),l:'Longest Entry'},
+    {n:entries.filter(e=>e.focusWord).length,l:'Focus Words Set'},
+    {n:entries.filter(e=>e.gratitude&&e.gratitude.some(Boolean)).length,l:'Grateful Days'},
+  ].map(s=>`<div class="stat-card"><div class="stat-num">${s.n}</div><div class="stat-label">${s.l}</div></div>`).join('');
+}
+
+// ── SAVE ──
+function saveEntry(){
+  const body=document.getElementById('entryBody').value.trim();
+  if(!body){toast('Write something first… ✿');return;}
+  const entry={
+    id:Date.now(),
+    title:document.getElementById('entryTitle').value.trim()||'Untitled',
+    body, day:DAYS[NOW.getDay()],
+    date:`${MONTHS[NOW.getMonth()]} ${NOW.getDate()}, ${NOW.getFullYear()}`,
+    moods:[...selMoods], wx:selWx,
+    focusWord:document.getElementById('focusWord').value.trim(),
+    gratitude:['g1','g2','g3'].map(id=>document.getElementById(id).value.trim()),
+    ts:Date.now(),
+  };
+  const entries=getEntries(); entries.unshift(entry);
+  localStorage.setItem('diaryV3',JSON.stringify(entries));
+  toast('Saved with care ✦');
+  clearPage();
+}
+
+// ── ARCHIVE ──
+function renderArchive(filter=''){
+  let entries=getEntries();
+  if(filter) entries=entries.filter(e=>
+    e.title.toLowerCase().includes(filter)||
+    e.body.toLowerCase().includes(filter)||
+    (e.moods&&e.moods.some(m=>m.toLowerCase().includes(filter)))
+  );
+  document.getElementById('archCount').textContent=`${entries.length} entr${entries.length!==1?'ies':'y'}`;
+  const list=document.getElementById('cardsList');
+  if(!entries.length){
+    list.innerHTML=`<div class="empty-arch"><div class="empty-icon">📖</div><div class="empty-txt">${filter?'No entries match that search.':'Your pages are waiting.<br>Write your first entry today.'}</div></div>`;
+    return;
+  }
+  list.innerHTML=entries.map(e=>`
+    <div class="e-card" onclick="loadEntry(${e.id})">
+      <div class="e-card-top">
+        <div class="e-card-title">${e.title}</div>
+        <div class="e-card-date">${e.date}</div>
+      </div>
+      <div class="e-card-preview">${e.body.replace(/\n/g,' ')}</div>
+      <div class="e-card-tags">
+        ${e.wx?`<span class="e-tag">${e.wx}</span>`:''}
+        ${(e.moods||[]).map(m=>`<span class="e-tag">${m}</span>`).join('')}
+        ${e.focusWord?`<span class="e-tag">✦ ${e.focusWord}</span>`:''}
+        ${(e.gratitude||[]).filter(Boolean).length?`<span class="e-tag">🫶 grateful</span>`:''}
+      </div>
+    </div>`).join('');
+}
+function searchEntries(v){ renderArchive(v.toLowerCase()); }
+function loadEntry(id){
+  const e=getEntries().find(x=>x.id===id); if(!e)return;
+  document.getElementById('entryTitle').value=e.title==='Untitled'?'':e.title;
+  document.getElementById('entryBody').value=e.body;
+  if(e.gratitude){ ['g1','g2','g3'].forEach((id,i)=>document.getElementById(id).value=e.gratitude[i]||''); }
+  if(e.focusWord) document.getElementById('focusWord').value=e.focusWord;
+  onType(); showView('write'); toast('Entry loaded ✿');
+}
+
+// ── VIEWS ──
+function showView(v){
+  const wr=document.getElementById('writeView'), ar=document.getElementById('archiveView');
+  const pt=document.getElementById('pToday'), pa=document.getElementById('pArchive');
+  const fs=document.querySelector('.feat-strip');
+  if(v==='write'){
+    wr.style.display='block'; ar.style.display='none';
+    pt.classList.add('active'); pa.classList.remove('active');
+    fs.style.display='flex';
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));
+    openPanel=null;
+  } else {
+    wr.style.display='none'; ar.style.display='block';
+    pa.classList.add('active'); pt.classList.remove('active');
+    fs.style.display='none';
+    document.getElementById('searchInput').value='';
+    renderArchive();
+  }
+}
+
+// ── OPEN/CLOSE ──
+function openDiary(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('diary').style.display='block';
+  setTimeout(()=>document.getElementById('entryBody').focus(),700);
+}
+function closeDiary(){
+  document.getElementById('cover').style.display='block';
+  document.getElementById('diary').style.display='none';
+  showView('write');
+}
+
+// ── TOAST ──
+let _t;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(_t); _t=setTimeout(()=>el.classList.remove('show'),3200);
+}
+</script>
+</body>
+</html>
